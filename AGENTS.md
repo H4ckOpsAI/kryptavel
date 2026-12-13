@@ -1,0 +1,9 @@
+# Agent instructions — Kryptavel
+
+Read PROJECT_STATUS.md, MASTER_BLUEPRINT.md, ROADMAP.md, docs/decisions/ADR-001-Product-Direction.md and docs/development/DEVELOPMENT_WORKFLOW.md before making changes.
+
+Current state: PRE-IMPLEMENTATION. Do not create application source, choose a stack, initialize dependencies or implement crypto until the owner explicitly approves the initial baseline and first milestone. Research drafts are not specifications.
+
+Once authorized: use the approved base SHA and milestone-specific review branch. Respect scope, contracts and security invariants. Propose deviations as ADRs for approval. No custom crypto, real credentials, secret material, production deployment, force-push or unapproved merge. Use synthetic fixtures, record exact validation commands/results, limitations, commit and remaining risks. Return for independent review. Only the owner can approve lock or merge. Never fabricate tests.
+
+Kryptavel is a Linux-first credential manager, not a PQC assessment platform. Windows and mobile are later targets; LatticeVault excluded.
