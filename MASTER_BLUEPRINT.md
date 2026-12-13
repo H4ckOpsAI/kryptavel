@@ -1,6 +1,6 @@
 # Kryptavel — Master Blueprint
 
-Revision 0.4 — pre-specification, 2026-12-13.
+Revision 0.5 — pre-specification, 2026-12-13.
 
 ## Agreed product direction
 A universal credential manager, Linux-first and cross-platform-ready, comparable in product category (not security equivalence) to Bitwarden and Google Password Manager. Independent project owned by H4ckOpsAI.
@@ -45,3 +45,10 @@ Engineering prototype (M1), integrated Linux MVP (proposed M1–M4) and producti
 - docs/architecture/P9_02_Technology_Evaluation.md — Rust/Cargo preferred; KDBX/SQLCipher/envelope alternatives to be evaluated in P10. Later Tauri/TypeScript/native bridge and sync stack provisional.
 - docs/decisions/ADR-002-M1-Architecture-and-Stack.md — PROPOSED, owner approval pending.
 Phase 10 chooses exact format/library and crypto/data contract, then M1 specification and review. No application source or dependency installation authorized.
+
+## Phase 10 candidate contract and handoff
+- docs/security/P10_01_Cryptographic_Contract.md — restricted age v1 passphrase snapshot proposal (scrypt/ChaCha20-Poly1305), no retained master passphrase; qualification pending.
+- docs/architecture/P10_02_Data_and_Persistence_Contract.md — bounded encrypted JSON, typed operations, session and durability rules.
+- docs/decisions/ADR-003-M1-Vault-Format.md — PROPOSED; not accepted.
+- docs/development/M1_Implementation_Spec.md — four substeps and 12 acceptance gates; qualification and owner approval required.
+All initial design phases drafted. No lock, implementation, dependency installation or production use authorized. Qualify exact crypto/library/toolchain, feature/advisory/license graph, format interoperability, terminal and filesystem behavior and proposed performance budget before unconditional M1 authorization. Separate explicit approval required for any qualification spike. Later M2–M4 contracts remain deferred to their own gates.
