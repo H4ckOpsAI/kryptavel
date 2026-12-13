@@ -52,3 +52,6 @@ Phase 10 chooses exact format/library and crypto/data contract, then M1 specific
 - docs/decisions/ADR-003-M1-Vault-Format.md — PROPOSED; not accepted.
 - docs/development/M1_Implementation_Spec.md — four substeps and 12 acceptance gates; qualification and owner approval required.
 All initial design phases drafted. No lock, implementation, dependency installation or production use authorized. Qualify exact crypto/library/toolchain, feature/advisory/license graph, format interoperability, terminal and filesystem behavior and proposed performance budget before unconditional M1 authorization. Separate explicit approval required for any qualification spike. Later M2–M4 contracts remain deferred to their own gates.
+
+## Consolidated qualification review
+PRE_IMPL_02_Qualification_Report.md records preliminary KDF and OS smoke probes; exact Rust/age, ext4 durability and full terminal behavior remain unqualified. M0_Qualification_Spec.md defines a bounded non-product experiment to close those gaps. Initial lock remains pending; M1 not authorized. No change to the candidate age profile or final license decision.
