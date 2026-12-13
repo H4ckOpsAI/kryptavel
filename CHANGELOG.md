@@ -17,3 +17,6 @@
 - Recovered pre-implementation audit and Phase 7 requirements drafts from prior local bundle.
 - Added Phase 8 candidate threat model and security invariants.
 - Clarified pre-lock planning permissions, engineering/MVP/release gates and mandatory sync security prerequisites. No implementation approved.
+
+- Drafted Phase 9 architecture and technology evaluation; ADR-002 proposes Rust/Cargo, portable core, bounded snapshot and foreground CLI.
+- Reconciled duplicate Phase 7 draft identifiers; canonical P7/P8 rev 0.2 clarify uncertain commit semantics. No stack or crypto contract approved; no code added.
