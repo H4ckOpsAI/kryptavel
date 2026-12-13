@@ -13,3 +13,7 @@
 - Added development workflow and AGENTS.md pre-implementation guard.
 - Conducted audit 01 of 18 known documents and selected primary sources; drafted P7 rev 0.1 and reconciled proposed milestone mapping.
 - Blueprint rev 0.3 remains pre-specification; no baseline approval or code authorization.
+
+- Recovered pre-implementation audit and Phase 7 requirements drafts from prior local bundle.
+- Added Phase 8 candidate threat model and security invariants.
+- Clarified pre-lock planning permissions, engineering/MVP/release gates and mandatory sync security prerequisites. No implementation approved.
