@@ -1,6 +1,6 @@
 # EXP-01 — LatticeVault AI-generated prototype review
 
-Date: 2026-12-13. Status: static review, not approved implementation. Source: user-supplied latticevault-dec-13-2026-6-06-10-am.zip (48 archive entries). No dependency installation or execution; exact generating model not verified.
+Date: 2026-12-13. Status: historical experiment; excluded from Kryptavel prototype and architecture references. Source: user-supplied latticevault-dec-13-2026-6-06-10-am.zip (48 archive entries). No dependency installation or execution; exact generating model not verified.
 
 ## Observed implementation
 React/TypeScript, Express, browser localStorage, JSON server store, Noble ML-KEM/ML-DSA/X25519/AEAD/KDF calls, four cipher suites, versioned keyrings, encrypted envelopes, signed manifests, migration and benchmarks. Tests exist but were not executed. No native Linux provider or WebAuthn/passkey implementation identified.
@@ -16,5 +16,5 @@ React/TypeScript, Express, browser localStorage, JSON server store, Noble ML-KEM
 - LV-08: store.ts inspectServerView hardcodes plaintextSecretsStored: 0; schema checks do not establish secrecy.
 - LV-09: suites.ts:719–803 retains old encryption keys, changes signing key without demonstrated authenticated continuity; migration safety not established.
 
-## Disposition
-Reference only. Do not merge source or use real credentials. UI, envelope versioning, benchmark design and migration reporting are useful research ideas. Authentication, synchronization and cryptographic composition require independent design and review. Findings are static observations, not exploit verification or a complete audit. Continue Phase 6; P6.1 remains draft, P6.2 pending. No architecture changes approved.
+## Disposition — superseding decision (2026-12-13)
+Retained only as historical evidence of an exploratory experiment. Not a Kryptavel reference prototype, design input or implementation baseline. Do not merge source or use real credentials. Original observations were static, not exploit verification or a complete audit. See ADR-001. Enterprise migration assessment and benchmarking are outside Kryptavel scope.
