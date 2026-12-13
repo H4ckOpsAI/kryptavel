@@ -7,3 +7,5 @@ Current state: PRE-IMPLEMENTATION. Do not create application source, independent
 Once authorized: use the approved base SHA and milestone-specific review branch. Respect scope, contracts and security invariants. Propose deviations as ADRs for approval. No custom crypto, real credentials, secret material, production deployment, force-push or unapproved merge. Use synthetic fixtures, record exact validation commands/results, limitations, commit and remaining risks. Return for independent review. Only the owner can approve lock or merge. Never fabricate tests.
 
 Kryptavel is a Linux-first credential manager, not a PQC assessment platform. Windows and mobile are later targets; LatticeVault excluded.
+
+Draft design inputs: docs/requirements/P7_01_Requirements.md and docs/security/P8_01_Threat_Model_and_Invariants.md. Do not treat these as locked. Security prerequisites for synchronization must pass before its release.
