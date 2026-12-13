@@ -1,15 +1,16 @@
 # Kryptavel
 
-Linux-first, self-hostable credential infrastructure for the post-quantum era.
+A Linux-first, cross-platform-ready, self-hostable credential management platform.
 
-**Owner:** H4ckOpsAI
+**Owner:** H4ckOpsAI  
+**Status:** Phase 6 research; implementation not started.
 
-**Status:** Research / pre-implementation (Phase 6).
+Kryptavel aims to provide secure, seamless access to passwords, passkeys and other digital credentials across browsers, applications and operating systems. Initial targets are Linux, Firefox and Chromium. Local-first operation and optional self-hosted encrypted synchronization are core goals. Windows and mobile devices are planned later; other platforms are subject to feasibility.
 
-Former working name: Cyphra.
+A shared portable credential core and platform-specific integrations are design goals, not a frozen architecture. Crypto-agility and post-quantum protection are internal security capabilities where justified by the threat model, not the primary product or a user-facing migration assessment service.
 
-Kryptavel investigates standards-compatible credential and passkey management, Linux-native integration, and authenticated synchronization under a malicious-server threat model. These are research objectives, not implemented features or verified security guarantees.
+Research, threat modeling and architecture review precede implementation. No custom cryptographic algorithms. Do not use this research project for real credentials.
 
-Initial browser targets: Firefox and Chromium. Research and threat modeling precede architecture and implementation. No custom cryptographic algorithms.
+Former working name: Cyphra. License (AGPL-3.0 candidate), commercialization, domain and trademark clearance remain pending.
 
-Licensing and commercialization remain undecided; AGPL-3.0 is a candidate. Trademark and domain clearance are pending. Do not use this research project to store real credentials.
+See [project status](PROJECT_STATUS.md), [blueprint](MASTER_BLUEPRINT.md), [roadmap](ROADMAP.md) and [scope decision](docs/decisions/ADR-001-Product-Direction.md).
