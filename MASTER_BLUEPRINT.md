@@ -1,6 +1,6 @@
 # Kryptavel — Master Blueprint
 
-Revision 0.2 — pre-specification, 2026-12-13.
+Revision 0.3 — pre-specification, 2026-12-13.
 
 ## Agreed product direction
 A universal credential manager, Linux-first and cross-platform-ready, comparable in product category (not security equivalence) to Bitwarden and Google Password Manager. Independent project owned by H4ckOpsAI.
@@ -30,3 +30,6 @@ License, commercialization, trademark and domain clearance pending. No productio
 
 ## Engineering workflow
 Research and initial design here; Codex cloud or local CLI only after explicit baseline and first-milestone approval. See docs/development/DEVELOPMENT_WORKFLOW.md and AGENTS.md. Preserve reviewed main, milestone-specific review branches, independent review/correction cycles. Phase 6 drafts are evidence, not approved requirements.
+
+## Pre-implementation audit and requirements
+See docs/development/PRE_IMPLEMENTATION_AUDIT_01.md and docs/requirements/P7_Functional_and_Security_Requirements.md (draft). M1 local engineering prototype is not a complete product MVP. M2/M3 local product preview requires browser and passkey feasibility; M4 sync requires enrollment, revocation and recovery before enablement. These milestone slices remain proposals. Phase 8–10 and explicit owner baseline approval required before coding.
