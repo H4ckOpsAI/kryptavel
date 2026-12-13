@@ -9,7 +9,7 @@ P6.0 preliminary screening; P6.1 rev 0.3 ten-system documentary comparison; P6.2
 Phase 7 rev 0.2: 14 functional and 18 security candidate requirements committed.
 Phase 8 rev 0.2: threat model, 16 threat/test scenarios and 14 candidate invariants committed.
 Phase 9 rev 0.1 architecture and stack evaluation drafted; ADR-002 proposed, not accepted.
-Phase 10 cryptographic/data contracts: next.
+Phase 10 rev 0.1 cryptographic/data contracts drafted; ADR-003 proposed; M1 specification drafted.
 Implementation not started; not authorized. Initial baseline not locked.
 
 ## Scope and governance
@@ -23,10 +23,14 @@ Review branches and independent review/correction cycle after initial owner-appr
 - docs/architecture/P9_01_System_Architecture.md
 - docs/architecture/P9_02_Technology_Evaluation.md
 - docs/decisions/ADR-002-M1-Architecture-and-Stack.md
+- docs/security/P10_01_Cryptographic_Contract.md
+- docs/architecture/P10_02_Data_and_Persistence_Contract.md
+- docs/decisions/ADR-003-M1-Vault-Format.md
+- docs/development/M1_Implementation_Spec.md
 Recovered previously uncommitted audit/requirements; GitHub write operations working in this session.
 
 ## Next actions
-Phase 9 proposes Rust/Cargo, foreground CLI, portable domain and vault codec, Linux storage adapter and bounded snapshot persistence. Reconciled alternate requirements IDs and uncertain-commit semantics in canonical P7/P8 drafts. Phase 10 compares reviewed formats/libraries, chooses proposed M1 crypto/data contract, bounds, key/nonce lifecycle and exact validation. Prepare M1 spec and consolidated approval review. Keep later sync/platform decisions explicitly deferred to milestone gates. Owner must approve initial baseline and M1 authorization; do not mark drafts locked.
+Phase 9 proposes Rust/Cargo, foreground CLI, portable domain and vault codec, Linux storage adapter and bounded snapshot persistence. Reconciled alternate requirements IDs and uncertain-commit semantics in canonical P7/P8 drafts. Phase 10 proposes standard age v1 restricted passphrase profile, encrypted bounded JSON, fresh encryption per mutation and explicit passphrase reauthentication. Prepare consolidated review; qualify exact release/API/feature graph, advisory/license evidence, interoperability, terminal/FS behavior, and benchmark profile before unconditional M1 authorization. Any qualification spike requires separate explicit approval. Keep later sync/platform decisions explicitly deferred to milestone gates. Owner must approve initial baseline and M1 authorization; do not mark drafts locked.
 
 ## Blockers / open decisions
-Proposed stack and storage shape await approval; exact storage format, crypto policy, initial scope, trust model, license (AGPL-3.0 candidate), commercialization and trademark/domain clearance remain open. Public repository, branch protection not verified; no real credentials. No lab tests or independent security audit performed. Historical context and P6.1 rev 0.1 archived.
+Proposed stack, age profile, scope and trust model await approval; dependency qualification and benchmark evidence remain blockers;, license (AGPL-3.0 candidate), commercialization and trademark/domain clearance remain open. Public repository, branch protection not verified; no real credentials. No lab tests or independent security audit performed. Historical context and P6.1 rev 0.1 archived.
