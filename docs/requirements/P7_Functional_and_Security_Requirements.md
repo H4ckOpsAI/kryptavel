@@ -1,4 +1,4 @@
-# Phase 7 — Functional and security requirements
+# Historical Phase 7 alternate draft — superseded for design traceability
 Date: 2026-12-13 | Rev 0.1 | PROPOSED / review pending
 Authority: ADR-001 and MASTER_BLUEPRINT.md. Sources: Phase 6 evidence and audit 01. No code authorized. Requirements are candidate contracts; MUST below means proposed normative requirement for the stated stage, not an approved baseline.
 
@@ -56,3 +56,7 @@ M1 UI/CLI scope; vault file vs embedded database, key wrapping, crypto format an
 
 ## Gate and traceability
 P6 G01–G07 map to FR-01/02/11/08/09/13/12/10/07 and SR-01–15; P6.3 MS-01–10 map to SR-09–13. Tests are planned, not executed. Each milestone spec must list applicable requirements, exact acceptance tests, pinned environments, expected failure behavior and excluded scope. Release requires independent security review, documented limitations, dependency/license clearance, reproducible validation and owner approval. Owner approval required before requirements frozen.
+
+
+## Reconciliation notice — 2026-12-13
+This alternate draft is preserved, not the current requirements register. Use P7_01_Requirements.md for all current FR/SR identifiers and P8_01_Threat_Model_and_Invariants.md for threat traceability. IDs are not interchangeable. No requirements are approved. Crosswalk (old -> canonical draft, approximate by subject): FR-01 -> FR-01; FR-02 -> FR-03; FR-03 -> FR-04; FR-04 -> FR-02/SR-05; FR-05 -> FR-05; FR-06 -> SR-04/SR-06/SR-18; FR-07 -> FR-06/12; FR-08 -> FR-07; FR-09 -> FR-08; FR-10 -> FR-09/13; FR-11 -> FR-10; FR-12 -> FR-11; FR-13 -> FR-14. SR-01 -> SR-01; SR-02 -> SR-02/03; SR-03 -> SR-04/06/18; SR-04 -> SR-05; SR-05 -> SR-04/16 and P9 storage contract; SR-06 -> SR-08; SR-07 -> SR-07; SR-08 -> SR-09; SR-09 -> SR-11; SR-10 -> SR-12/18; SR-11 -> SR-10/13; SR-12 -> SR-14; SR-13 -> SR-15; SR-14 -> SR-06/15; SR-15 -> SR-17. Exact acceptance tests in later milestone spec use canonical IDs only. Older audit remains supplemental evidence, not conflicting authority.
