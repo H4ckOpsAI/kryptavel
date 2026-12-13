@@ -9,3 +9,5 @@ Once authorized: use the approved base SHA and milestone-specific review branch.
 Kryptavel is a Linux-first credential manager, not a PQC assessment platform. Windows and mobile are later targets; LatticeVault excluded.
 
 Draft design inputs: docs/requirements/P7_01_Requirements.md and docs/security/P8_01_Threat_Model_and_Invariants.md. Do not treat these as locked. Security prerequisites for synchronization must pass before its release.
+
+Use P7_01_Requirements.md as canonical candidate IDs; alternate P7_Functional_and_Security_Requirements.md is historical. P9_01_System_Architecture.md, P9_02_Technology_Evaluation.md and ADR-002 are proposals only. No scaffold, manifest or dependency installation until owner-approved lock/M1 authorization.
