@@ -11,3 +11,5 @@ Kryptavel is a Linux-first credential manager, not a PQC assessment platform. Wi
 Draft design inputs: docs/requirements/P7_01_Requirements.md and docs/security/P8_01_Threat_Model_and_Invariants.md. Do not treat these as locked. Security prerequisites for synchronization must pass before its release.
 
 Use P7_01_Requirements.md as canonical candidate IDs; alternate P7_Functional_and_Security_Requirements.md is historical. P9_01_System_Architecture.md, P9_02_Technology_Evaluation.md and ADR-002 are proposals only. No scaffold, manifest or dependency installation until owner-approved lock/M1 authorization.
+
+Phase 10 candidate inputs: P10_01_Cryptographic_Contract.md, P10_02_Data_and_Persistence_Contract.md, ADR-003 and docs/development/M1_Implementation_Spec.md. These are drafts. No fallback to custom vault crypto, no unsupported dependency/API assumptions, no product scaffold or qualification code without separate explicit authorization. Record all test evidence honestly. M1 requires exact approved baseline and scope.
