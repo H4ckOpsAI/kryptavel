@@ -1,6 +1,6 @@
 # Phase 8 — Threat model and security invariants
 
-Date: 2026-12-13 | Revision 0.1 | PROPOSED — not locked
+Date: 2026-12-13 | Revision 0.2 | PROPOSED — not locked
 Authority: ADR-001; candidate requirements P7_01 (FR-01–14, SR-01–18); evidence P6.1–6.6 and PRE-IMPL-01. This is a design-level threat model, not a formal proof, selected architecture, implementation or executed test report. Security properties apply only within stated assumptions.
 
 ## 1. Scope and protected assets
@@ -27,7 +27,7 @@ The credential authority is a logical role; a process, daemon or library split i
 |---|---|---|
 | ADV-01 | Steal or copy locked vault, backups, disks; attempt offline password guessing | M1; no promise against weak master secret; KDF increases cost only |
 | ADV-02 | Modify/truncate/replace vault or backup, supply malformed or oversized data | M1; detect unauthorized edits; authenticated old whole-vault copies may remain valid |
-| ADV-03 | Interrupt writes, exhaust disk, race concurrent writers | M1; preserve last committed state or report explicit failure |
+| ADV-03 | Interrupt writes, exhaust disk, race concurrent writers | M1; distinguish definite failure before replacement from indeterminate durability after replacement |
 | ADV-04 | Malicious web page, iframe, confused-deputy request, navigation race | M2/M3; constrain credential disclosure and signing |
 | ADV-05 | Unauthorized local IPC caller/other unprivileged user, malformed messages | M2; authenticate and bound authority; same-UID arbitrary code stronger than ordinary IPC caller |
 | ADV-06 | Compromised privileged browser extension, client UI or same-UID process | Partial mitigation through limited authority and explicit consent; do not claim general resistance to code with access to unlocked memory/UI/keys |
@@ -44,7 +44,7 @@ No promise of availability against malicious server or destructive local attacke
 | T01 | Stolen encrypted vault; offline guessing | Password KDF, unique salt, encrypted records; SR-01/02/03 | NT01 vectors, policy bounds, locked disk inspection; M1 |
 | T02 | Malformed header, altered tag, swapped record, unsupported format | Authenticate complete context, reject before use; SR-01/06/18 | NT02 mutate fixtures and oversized inputs; M1 |
 | T03 | Nonce reuse after update, crash, restore or concurrency | Explicit nonce/key lifetime and writer policy; SR-03/04 | NT03 fault and repeated-write/restore tests plus design review; M1 |
-| T04 | Partial save, disk exhaustion, concurrent write | Transaction/atomicity and preserved last valid state; SR-04 | NT04 failure at persistence boundaries, no silent overwrite; M1 |
+| T04 | Partial save, disk exhaustion, concurrent write | Transaction/atomicity and preserved last valid state; SR-04 | NT04 failure at persistence boundaries, no silent overwrite, distinguish indeterminate commit; M1 |
 | T05 | Locked vault grants cached operation; secret in log/CLI arg | Invalidate authorization on lock, minimize plaintext, redact; SR-05 | NT05 race lock and operation, inspect logs/process args; M1+ |
 | T06 | Backup substitution, old authenticated backup, unauthorized recovery | Verify integrity and explicit restore, no reset bypass; SR-10/16 | NT06 wrong secret, corrupt backup, explicit old restore, preserve original; M1/M4 |
 | T07 | IPC spoof or replay; arbitrary vault dump | Scoped authorization, bounded session, lock-aware requests; SR-07 | NT07 unauthorized caller, stale session, unknown operations, malformed frames; M2 |
@@ -64,7 +64,7 @@ Tests use synthetic fixtures only; none executed. Negative tests demonstrate sel
 INV-01 (FR-01, SR-17): local create/unlock/read/write works without network, remote account or sync token.
 INV-02 (SR-01/02/03/06): no successful vault read before authenticated decrypt under approved format/policy; untrusted parameters bounded before expensive operations. No plaintext secret persistence by Kryptavel except explicit authorized plaintext export, which is outside default vault storage.
 INV-03 (SR-03): key use and nonce uniqueness requirements hold across successful writes, failures, restore and concurrency; exact mechanism to be specified in Phase 10.
-INV-04 (SR-04/16): failed write/import/restore cannot silently replace last valid state; committed operation returns success only after defined durability boundary. Concurrent writer policy explicit.
+INV-04 (SR-04/16): failed operation before replacement preserves prior state; after atomic replacement but before durability confirmation outcome may be indeterminate. Report COMMIT_UNCERTAIN, stop writes, reopen and authenticate actual state; no blind retries or false success. Committed operation returns success only after defined durability boundary. Concurrent writer policy explicit.
 INV-05 (SR-05/07): locked session cannot start new secret operations; in-flight requests must be cancelled or rejected before disclosure/commit according to defined linearization rule. Secrets already delivered cannot be recalled. Best-effort cleanup not guaranteed erasure.
 INV-06 (SR-07/08): disclosure allowed only for authenticated authorized session, scoped operation and current intended browser context. Browser allowlist is not RP identity. Default deny unknown or ambiguous origins. Exact password match policy Phase 9.
 INV-07 (SR-09): passkey signing never returns private key in ordinary registration/authentication result; no false UP/UV flags or silent algorithm substitution. Authorized export of supported exportable credentials separate consent/protocol; hardware-bound keys not assumed exportable.
@@ -91,3 +91,7 @@ Unresolved: attacker same-user isolation mechanisms, UI/process boundary, OS pac
 - RFC 9106 Argon2: https://www.rfc-editor.org/rfc/rfc9106.html
 - P6.3 malicious-server research and P6.4/P6.5 source registers.
 Selected references checked 2026-12-13; threat register and invariants are proposed Kryptavel design requirements, not source claims.
+
+
+## Revision 0.2 reconciliation
+Canonical requirements are P7_01_Requirements.md rev 0.2. P9_01 proposes a serialized foreground M1 session, explicit backup restore to a new destination, safe local paths and exclusive stable lock. This clarifies rather than removes failure/lock invariants. Future daemon operation races need separate review. No tests executed; no approval.
