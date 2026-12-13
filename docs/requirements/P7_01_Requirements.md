@@ -1,6 +1,6 @@
 # Phase 7 — Functional and security requirements
 
-Date: 2026-12-13 | Revision 0.1 | PROPOSED — not locked
+Date: 2026-12-13 | Revision 0.2 | PROPOSED — not locked
 
 Authority: ADR-001, MASTER_BLUEPRINT.md. Evidence: P6.1–P6.6, PRE-IMPL-01. Requirement language expresses candidate obligations for review, not implemented functionality.
 
@@ -33,8 +33,8 @@ M1 = local password vault engineering slice (synthetic data only); M2 = desktop/
 | SR-01 | Authenticate encrypted vault content and security-critical metadata; no plaintext secrets at rest | M1 | Corrupt/transplant/truncate fixture; reject before use; storage inspection and crypto review |
 | SR-02 | Approved password KDF with per-vault salt, bounded parameters and version policy | M1 | Known vectors, resource bounds, weak/unsupported parameter rejection; benchmarks |
 | SR-03 | Key separation, nonce safety, randomness and explicit lifecycle | M1 | Crypto contract review and known vectors; tests across repeated writes and restore; no bespoke primitive |
-| SR-04 | Crash-consistent writes; failures preserve last valid state | M1 | Fault injection at persistence boundaries; concurrent writer policy |
-| SR-05 | Minimize plaintext/key lifetime; lock invalidates authorization and clears owned buffers best-effort | M1–M4 | Lock race, no secret logs/argv/environment; runtime limitations documented |
+| SR-04 | Crash-consistent writes; preserve prior valid state before replacement; explicitly report indeterminate durability after replacement | M1 | Fault injection at persistence boundaries; exclusive writer and safe paths; reopen/authenticate after uncertain outcome |
+| SR-05 | Minimize plaintext/key lifetime; explicit lock and inactivity policy invalidate authorization; clear owned buffers best-effort | M1–M4 | Lock race, no secret logs/argv/environment/default stdout; runtime limitations documented |
 | SR-06 | Bounded untrusted parsing, fail-closed unsupported formats and authenticated version policy | M1 | Malformed/oversized fixture, fuzzing, downgrade rejection |
 | SR-07 | Least privilege; authenticated local IPC and operation-scoped authorization | M2 | Spoofed caller, stale session, malformed request and lock tests; same-user malware limits explicit |
 | SR-08 | Bind browser request to trusted tab/frame/origin and intended credential; consent policy | M2 | Foreign origin, navigation race, iframe, stale request and ambiguous origin tests |
@@ -57,3 +57,6 @@ G01 -> FR-01–05, SR-01–06; G02 -> FR-10–11, SR-10–14; G03 -> FR-06–08,
 
 ## Open decisions for review
 Local-first UI (CLI harness vs desktop first), master unlock and recovery semantics, vault file vs database, supported record fields and URL matching, exact threat scope, native browser packages, language/library selection, import timing, sync protocol and fork policy, license, release and audit gates. Quantitative performance budgets after target hardware/benchmark plan. Must resolve security-critical M1 decisions before lock; defer later platform and sync-specific choices to approved milestone specifications without weakening first-slice guarantees.
+
+## Revision 0.2 reconciliation
+This is the canonical candidate requirements register; P7_Functional_and_Security_Requirements.md is a historical alternate draft with different IDs. P9_01 and ADR-002 propose safe local directory/ownership/permission, stable lock, no-clobber create and restore-to-new-path semantics. SR-04 and SR-16 include these obligations. After atomic replacement but before directory durability confirmation, prior state cannot be guaranteed; report COMMIT_UNCERTAIN, stop writes and authenticate actual state on reopening. Explicit old authenticated backup restoration does not establish freshness. Accessibility and actionable errors retained in FR-06/12. No plaintext export in M1; explicit terminal reveal only, with residual screen/scrollback risk. No approval or implementation authorization implied.
