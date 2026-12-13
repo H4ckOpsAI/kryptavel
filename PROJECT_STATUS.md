@@ -6,7 +6,7 @@ Owner: H4ckOpsAI
 ## Current milestone
 Phase 6 — Evidence-backed gap analysis.
 P6.0: preliminary screening recorded.
-P6.1: production-system research draft; revise around credential management and platform interoperability before approval.
+P6.1: revision 0.2 workflow and interoperability research draft committed; review pending.
 P6.2–P6.6: pending.
 Implementation: not started.
 
@@ -14,8 +14,8 @@ Implementation: not started.
 Universal credential manager, Linux-first, Windows/mobile later, portable core, Firefox/Chromium, local-first and optional self-hosted sync. Crypto-agility/PQC are internal security capabilities. LatticeVault excluded as prototype/reference; historical review retained. See ADR-001.
 
 ## Next actions
-- Preserve the full historical context and P6.1 original draft.
-- Establish a workflow-focused competitor comparison with version-pinned evidence and clear unknowns.
+- Archive the full historical context and original P6.1 draft when available; neither is yet archived.
+- Review committed P6.1 rev 0.2; extend version-pinned evidence and remaining competitor comparisons.
 - Verify platform integration feasibility, independent audits and vendor remediation.
 - Review P6.1 before approval.
 
