@@ -13,7 +13,7 @@ Updated 2026-12-13. Phases 0–5 initial research recorded, not independently va
 Exit gate: evidence-backed product requirements, residual gaps, feasible integration, measurable security objectives and explicit review.
 
 ## Subsequent phases
-7 security and functional requirements (draft); 8 threat model and invariants (draft); 9 architecture (draft); 10 cryptographic design (next); 11 Linux local prototype; 12 browser integration prototype; 13 optional self-hosted synchronization; 14 security testing/fuzzing; 15 internal crypto-agility/PQC as justified; 16 Windows and mobile expansion.
+7 security and functional requirements (draft); 8 threat model and invariants (draft); 9 architecture (draft); 10 cryptographic design (draft); 11 Linux local prototype; 12 browser integration prototype; 13 optional self-hosted synchronization; 14 security testing/fuzzing; 15 internal crypto-agility/PQC as justified; 16 Windows and mobile expansion.
 
 Security review applies throughout. Exact MVP scope and platform expansion order are not frozen. No migration assessment product or LatticeVault adoption. No implementation yet.
 
@@ -27,3 +27,5 @@ M1 = Phase 11 local engineering prototype; M2 = Phase 12a Linux UI/password brow
 M1 local password vault and encrypted backup/restore; M2 Linux desktop and browser password workflows; M3 passkeys; M4 optional same-user sync including enrollment, recovery, revocation, authenticated state, rollback and conflict/failure handling. M1–M4 integrated Linux MVP is not production release. M5+ enhancements and OS expansion. Independent security review and release approval required. Later milestone contracts reviewed before their own implementation; initial lock includes approved system boundaries and M1-specific crypto/data contracts.
 
 Phase 9 proposal: M1 foreground Rust CLI, bounded local encrypted snapshot and portable core; exact format and library selection P10, owner lock before scaffolding. Later daemon/UI/browser/server candidates remain provisional.
+
+Phase 10 drafted; initial review and qualification next, before M1 approval. Candidate age v1 passphrase profile is M1-only, not production format lock. M1A domain/session/generator, M1B codec, M1C persistence, M1D CLI/backup integration; review each. Do not begin implementation without approved baseline and milestone authorization.
