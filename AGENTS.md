@@ -13,3 +13,6 @@ Draft design inputs: docs/requirements/P7_01_Requirements.md and docs/security/P
 Use P7_01_Requirements.md as canonical candidate IDs; alternate P7_Functional_and_Security_Requirements.md is historical. P9_01_System_Architecture.md, P9_02_Technology_Evaluation.md and ADR-002 are proposals only. No scaffold, manifest or dependency installation until owner-approved lock/M1 authorization.
 
 Phase 10 candidate inputs: P10_01_Cryptographic_Contract.md, P10_02_Data_and_Persistence_Contract.md, ADR-003 and docs/development/M1_Implementation_Spec.md. These are drafts. No fallback to custom vault crypto, no unsupported dependency/API assumptions, no product scaffold or qualification code without separate explicit authorization. Record all test evidence honestly. M1 requires exact approved baseline and scope.
+
+## Narrow qualification exception (M0)
+The maintainer's approval of the bounded qualification step permits only the experiment described in docs/development/M0_Qualification_Spec.md, on review/m0-qualification, with synthetic fixtures and changes restricted to the paths listed there. No root application scaffold or M1 code; no merge or baseline lock. Report blockers, actual commands/results and exact dependency evidence. This exception does not authorize other implementation.
