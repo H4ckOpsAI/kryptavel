@@ -22,3 +22,5 @@
 - Reconciled duplicate Phase 7 draft identifiers; canonical P7/P8 rev 0.2 clarify uncertain commit semantics. No stack or crypto contract approved; no code added.
 
 - Drafted Phase 10 crypto/data contracts and ADR-003 (restricted age v1 candidate), M1 implementation spec and 12 acceptance gates. Exact dependency qualification, benchmarks and owner review remain pending. No product code or tests executed.
+
+- Recorded partial pre-implementation qualification (Python/OpenSSL KDF proxy and five Linux OS smoke probes); no M1 tests executed. Added M0 qualification-only spec and narrow agent authorization. Initial lock remains pending.
