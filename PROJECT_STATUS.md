@@ -6,10 +6,10 @@ Owner: H4ckOpsAI
 ## Current milestone
 Phase 6 documentary research pass recorded; selected evidence rechecked and baseline audit drafted. Approval gate NOT passed.
 P6.0 preliminary screening; P6.1 rev 0.3 ten-system documentary comparison; P6.2 rev 0.1 literature map; P6.3 rev 0.1 malicious-server analysis; P6.4 rev 0.1 platform feasibility; P6.5 rev 0.1 crypto/recovery candidates; P6.6 rev 0.1 gap synthesis. All research drafts review pending; full-paper review, version pins and runtime validation outstanding.
-Phase 7 rev 0.1: 14 functional and 18 security candidate requirements committed.
-Phase 8 rev 0.1: threat model, 16 threat/test scenarios and 14 candidate invariants committed.
-Phase 9 architecture and stack evaluation: next.
-Phase 10 cryptographic/data contracts: pending.
+Phase 7 rev 0.2: 14 functional and 18 security candidate requirements committed.
+Phase 8 rev 0.2: threat model, 16 threat/test scenarios and 14 candidate invariants committed.
+Phase 9 rev 0.1 architecture and stack evaluation drafted; ADR-002 proposed, not accepted.
+Phase 10 cryptographic/data contracts: next.
 Implementation not started; not authorized. Initial baseline not locked.
 
 ## Scope and governance
@@ -20,10 +20,13 @@ Review branches and independent review/correction cycle after initial owner-appr
 - docs/reviews/PRE_IMPL_01_Baseline_Audit.md
 - docs/requirements/P7_01_Requirements.md
 - docs/security/P8_01_Threat_Model_and_Invariants.md
+- docs/architecture/P9_01_System_Architecture.md
+- docs/architecture/P9_02_Technology_Evaluation.md
+- docs/decisions/ADR-002-M1-Architecture-and-Stack.md
 Recovered previously uncommitted audit/requirements; GitHub write operations working in this session.
 
 ## Next actions
-Reconcile draft requirements/invariants, then evaluate architecture, component boundaries, vault persistence candidates, lock/IPC contracts, language/library options and test matrix. Phase 10 specifies M1 crypto and data contract and validation. Keep later sync/platform decisions explicitly deferred to milestone gates. Owner must approve initial baseline and M1 authorization; do not mark drafts locked.
+Phase 9 proposes Rust/Cargo, foreground CLI, portable domain and vault codec, Linux storage adapter and bounded snapshot persistence. Reconciled alternate requirements IDs and uncertain-commit semantics in canonical P7/P8 drafts. Phase 10 compares reviewed formats/libraries, chooses proposed M1 crypto/data contract, bounds, key/nonce lifecycle and exact validation. Prepare M1 spec and consolidated approval review. Keep later sync/platform decisions explicitly deferred to milestone gates. Owner must approve initial baseline and M1 authorization; do not mark drafts locked.
 
 ## Blockers / open decisions
-Stack, storage format, crypto policy, initial scope, trust model, license (AGPL-3.0 candidate), commercialization and trademark/domain clearance remain open. Public repository, branch protection not verified; no real credentials. No lab tests or independent security audit performed. Historical context and P6.1 rev 0.1 archived.
+Proposed stack and storage shape await approval; exact storage format, crypto policy, initial scope, trust model, license (AGPL-3.0 candidate), commercialization and trademark/domain clearance remain open. Public repository, branch protection not verified; no real credentials. No lab tests or independent security audit performed. Historical context and P6.1 rev 0.1 archived.
