@@ -3,7 +3,7 @@
 Updated 2026-12-13. Phases 0–5 initial research recorded, not independently validated. Phase 6 documentary pass recorded; gate review pending.
 
 ## Phase 6
-- P6.1 Production systems: revise draft around user workflows, credential interoperability, platform coverage, storage modes and security guarantees.
+- P6.1 Production systems: rev 0.3 documentary comparison recorded; review pending.
 - P6.2 Academic research and prototypes relevant to credential management.
 - P6.3 Malicious-server security and vendor remediation.
 - P6.4 Linux credential integration, Firefox/Chromium and future platform feasibility.
@@ -19,3 +19,6 @@ Security review applies throughout. Exact MVP scope and platform expansion order
 
 ## Initial lock
 Approve Phase 6–10 deliverables and first milestone specification; record immutable baseline before Codex implementation. See docs/development/DEVELOPMENT_WORKFLOW.md.
+
+## Proposed engineering milestone mapping (P7 rev 0.1, review pending)
+M1 = Phase 11 local engineering prototype; M2 = Phase 12a Linux UI/password browser integration; M3 = Phase 12b passkeys and local product-preview candidate; M4 = Phase 13 opt-in same-user sync including enrollment/revocation/recovery before enablement; M5+ = Phases 14–16 release hardening, justified PQC and platform expansion. Security testing applies throughout. M1 is not the full MVP. No real credentials or public release before separate approval.
