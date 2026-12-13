@@ -33,3 +33,9 @@ Research and initial design here; Codex cloud or local CLI only after explicit b
 
 ## Pre-implementation audit and requirements
 See docs/development/PRE_IMPLEMENTATION_AUDIT_01.md and docs/requirements/P7_Functional_and_Security_Requirements.md (draft). M1 local engineering prototype is not a complete product MVP. M2/M3 local product preview requires browser and passkey feasibility; M4 sync requires enrollment, revocation and recovery before enablement. These milestone slices remain proposals. Phase 8–10 and explicit owner baseline approval required before coding.
+
+## Pre-implementation design register (draft, not approved contracts)
+- docs/reviews/PRE_IMPL_01_Baseline_Audit.md — baseline consistency findings.
+- docs/requirements/P7_01_Requirements.md — 14 functional and 18 security requirements proposed.
+- docs/security/P8_01_Threat_Model_and_Invariants.md — threat model, 16 negative-test themes and 14 invariants proposed.
+Engineering prototype (M1), integrated Linux MVP (proposed M1–M4) and production release are separate gates. M4 sync must include reviewed enrollment, recovery, revocation, authenticated state and failure behavior before release. Local recovery/backup belongs in M1. Exact later protocols can be specified before their own milestones; initial lock requires sufficient architecture and local crypto contracts for M1, not speculative full M4 protocol. No code authorized.
