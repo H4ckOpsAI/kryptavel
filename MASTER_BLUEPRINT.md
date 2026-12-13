@@ -27,3 +27,6 @@ Phase 6 evidence-backed product/security gap analysis; 7 requirements; 8 threat 
 
 ## Release
 License, commercialization, trademark and domain clearance pending. No production security claims.
+
+## Engineering workflow
+Research and initial design here; Codex cloud or local CLI only after explicit baseline and first-milestone approval. See docs/development/DEVELOPMENT_WORKFLOW.md and AGENTS.md. Preserve reviewed main, milestone-specific review branches, independent review/correction cycles. Phase 6 drafts are evidence, not approved requirements.
