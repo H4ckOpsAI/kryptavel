@@ -1,24 +1,29 @@
 # Kryptavel — Master Blueprint
 
-Revision 0.1 — pre-specification, 2026-12-13.
+Revision 0.2 — pre-specification, 2026-12-13.
 
-This document records approved direction and explicitly separates hypotheses from specifications. No implementation architecture or cryptographic protocol is approved.
+## Agreed product direction
+A universal credential manager, Linux-first and cross-platform-ready, comparable in product category (not security equivalence) to Bitwarden and Google Password Manager. Independent project owned by H4ckOpsAI.
 
-## Established direction
-- Independent credential infrastructure project, owned by H4ckOpsAI.
-- Linux-first; Firefox and Chromium are initial browser targets.
-- Self-hostability and universal browser integration are core goals.
-- Standards-compatible WebAuthn/FIDO2 behavior; no custom cryptographic primitives.
-- Research and threat modeling precede architecture and implementation.
+- Password and passkey lifecycle, credential selection and autofill are primary user workflows.
+- Local-first operation with optional self-hosted encrypted synchronization.
+- Firefox and Chromium initial browser targets.
+- Windows and mobile expansion later; exact order and OS integration capabilities subject to research.
+- Platform-independent credential core with platform-specific adapters is a design objective.
+- Standards-compatible WebAuthn/FIDO2, user control, privacy and credential portability.
+- No custom cryptographic algorithms; research and threat modeling precede implementation.
 
-## Candidate research direction
-Client-side vault and provider architecture with minimal browser-side authority, potentially malicious synchronization server, authenticated state and device relationships, secure recovery, and crypto-agile migration. Linux credential infrastructure integration is a feasibility question, not a fixed dependency.
+## Candidate design (not approved architecture)
+Portable credential core, local vault, browser bridges, native platform adapters, optional synchronization and hardware integration. Linux credential infrastructure is a feasibility question, not a fixed dependency. Password autofill and passkey signing have different disclosure and trust boundaries.
 
-## Open security questions
-Freshness and rollback detection, fork consistency under isolated clients, key substitution, enrollment and revocation, recovery, IPC authorization, plaintext lifetime, update integrity, and PQC interoperability.
+## Security research
+Potentially malicious synchronization server; authenticated device and key relationships, vault-wide integrity, freshness, rollback and fork consistency under explicit assumptions, recovery, revocation, IPC authorization, plaintext lifetime and update integrity. Crypto-agility and PQC are internal security capabilities, justified by threats and interoperability. No claim of quantum-resistant end-to-end authentication.
+
+## Scope boundaries
+Enterprise PQC inventory, readiness assessment, migration planning, coverage dashboards and user-facing algorithm benchmarking are excluded. Credential import/export and safe internal format upgrades remain relevant. LatticeVault is an excluded historical experiment, not a prototype or architectural reference. Other credential types (TOTP, notes, SSH keys) and hardware features require prioritization.
 
 ## Gates
-Phase 6 evidence-backed gap analysis; Phase 7 requirements; Phase 8 threat model and invariants; Phase 9 architecture; Phase 10 cryptographic design. Implementation follows approval of relevant gates.
+Phase 6 evidence-backed product/security gap analysis; 7 requirements; 8 threat model and invariants; 9 architecture; 10 cryptographic design; implementation after relevant gates pass. No stack, protocol, MVP boundary or security guarantee frozen.
 
 ## Release
-License, commercial model and trademark clearance pending. No production security claims.
+License, commercialization, trademark and domain clearance pending. No production security claims.
