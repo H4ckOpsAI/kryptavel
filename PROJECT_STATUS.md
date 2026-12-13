@@ -10,7 +10,7 @@ Phase 7 rev 0.2: 14 functional and 18 security candidate requirements committed.
 Phase 8 rev 0.2: threat model, 16 threat/test scenarios and 14 candidate invariants committed.
 Phase 9 rev 0.1 architecture and stack evaluation drafted; ADR-002 proposed, not accepted.
 Phase 10 rev 0.1 cryptographic/data contracts drafted; ADR-003 proposed; M1 specification drafted.
-Implementation not started; not authorized. Initial baseline not locked.
+Consolidated review: partial qualification recorded. M0 bounded non-product qualification authorized; M1 product implementation not started or authorized. Initial baseline not locked.
 
 ## Scope and governance
 ADR-001 accepted: universal credential manager, Linux-first, Windows/mobile later, portable core, Firefox/Chromium, local-first with optional self-hosted sync. Internal crypto-agility/PQC justified by threat model. LatticeVault excluded. Research documents and draft requirements are not approved contracts.
@@ -30,7 +30,12 @@ Review branches and independent review/correction cycle after initial owner-appr
 Recovered previously uncommitted audit/requirements; GitHub write operations working in this session.
 
 ## Next actions
-Phase 9 proposes Rust/Cargo, foreground CLI, portable domain and vault codec, Linux storage adapter and bounded snapshot persistence. Reconciled alternate requirements IDs and uncertain-commit semantics in canonical P7/P8 drafts. Phase 10 proposes standard age v1 restricted passphrase profile, encrypted bounded JSON, fresh encryption per mutation and explicit passphrase reauthentication. Prepare consolidated review; qualify exact release/API/feature graph, advisory/license evidence, interoperability, terminal/FS behavior, and benchmark profile before unconditional M1 authorization. Any qualification spike requires separate explicit approval. Keep later sync/platform decisions explicitly deferred to milestone gates. Owner must approve initial baseline and M1 authorization; do not mark drafts locked.
+Phase 9 proposes Rust/Cargo, foreground CLI, portable domain and vault codec, Linux storage adapter and bounded snapshot persistence. Reconciled alternate requirements IDs and uncertain-commit semantics in canonical P7/P8 drafts. Phase 10 proposes standard age v1 restricted passphrase profile, encrypted bounded JSON, fresh encryption per mutation and explicit passphrase reauthentication. Prepare consolidated review; qualify exact release/API/feature graph, advisory/license evidence, interoperability, terminal/FS behavior, and benchmark profile before unconditional M1 authorization. Maintainer approved bounded qualification; first environment probes performed. Remaining M0 qualification permitted only within docs/development/M0_Qualification_Spec.md. Keep later sync/platform decisions explicitly deferred to milestone gates. Owner must approve initial baseline and M1 authorization; do not mark drafts locked.
+
+## Qualification status
+- docs/reviews/PRE_IMPL_02_Qualification_Report.md: observed KDF proxy and five OS smoke probes, not product acceptance tests.
+- docs/development/M0_Qualification_Spec.md: exact library, source/API, feature/advisory/license, interoperability, performance, ext4 and terminal probes. Execute in isolated review/m0-qualification; no product scaffold or merge.
+- This session lacks Rust/Cargo/age and external downloads; overlay only. M0 is not passed. Next: local or capable Codex environment, independent review of evidence, resolve license and approve exact baseline/M1A.
 
 ## Blockers / open decisions
 Proposed stack, age profile, scope and trust model await approval; dependency qualification and benchmark evidence remain blockers; license (AGPL-3.0 candidate), commercialization and trademark/domain clearance remain open. Public repository, branch protection not verified; no real credentials. No lab tests or independent security audit performed. Historical context and P6.1 rev 0.1 archived.
