@@ -1,6 +1,6 @@
 # Kryptavel — Master Blueprint
 
-Revision 0.3 — pre-specification, 2026-12-13.
+Revision 0.4 — pre-specification, 2026-12-13.
 
 ## Agreed product direction
 A universal credential manager, Linux-first and cross-platform-ready, comparable in product category (not security equivalence) to Bitwarden and Google Password Manager. Independent project owned by H4ckOpsAI.
@@ -32,10 +32,16 @@ License, commercialization, trademark and domain clearance pending. No productio
 Research and initial design here; Codex cloud or local CLI only after explicit baseline and first-milestone approval. See docs/development/DEVELOPMENT_WORKFLOW.md and AGENTS.md. Preserve reviewed main, milestone-specific review branches, independent review/correction cycles. Phase 6 drafts are evidence, not approved requirements.
 
 ## Pre-implementation audit and requirements
-See docs/development/PRE_IMPLEMENTATION_AUDIT_01.md and docs/requirements/P7_Functional_and_Security_Requirements.md (draft). M1 local engineering prototype is not a complete product MVP. M2/M3 local product preview requires browser and passkey feasibility; M4 sync requires enrollment, revocation and recovery before enablement. These milestone slices remain proposals. Phase 8–10 and explicit owner baseline approval required before coding.
+See docs/reviews/PRE_IMPL_01_Baseline_Audit.md and docs/requirements/P7_01_Requirements.md (canonical drafts). Alternate audit and requirements files retained as history/supplemental evidence. M1 local engineering prototype is not a complete product MVP. M2/M3 local product preview requires browser and passkey feasibility; M4 sync requires enrollment, revocation and recovery before enablement. These milestone slices remain proposals. Phase 8–10 and explicit owner baseline approval required before coding.
 
 ## Pre-implementation design register (draft, not approved contracts)
 - docs/reviews/PRE_IMPL_01_Baseline_Audit.md — baseline consistency findings.
-- docs/requirements/P7_01_Requirements.md — 14 functional and 18 security requirements proposed.
-- docs/security/P8_01_Threat_Model_and_Invariants.md — threat model, 16 negative-test themes and 14 invariants proposed.
+- docs/requirements/P7_01_Requirements.md — 14 functional and 18 security requirements proposed (rev 0.2).
+- docs/security/P8_01_Threat_Model_and_Invariants.md — threat model, 16 negative-test themes and 14 invariants proposed (rev 0.2).
 Engineering prototype (M1), integrated Linux MVP (proposed M1–M4) and production release are separate gates. M4 sync must include reviewed enrollment, recovery, revocation, authenticated state and failure behavior before release. Local recovery/backup belongs in M1. Exact later protocols can be specified before their own milestones; initial lock requires sufficient architecture and local crypto contracts for M1, not speculative full M4 protocol. No code authorized.
+
+## Phase 9 candidate architecture (not locked)
+- docs/architecture/P9_01_System_Architecture.md — portable Rust core, vault codec, Linux storage adapter and foreground CLI; bounded snapshot storage, exclusive session, explicit durability/restore semantics.
+- docs/architecture/P9_02_Technology_Evaluation.md — Rust/Cargo preferred; KDBX/SQLCipher/envelope alternatives to be evaluated in P10. Later Tauri/TypeScript/native bridge and sync stack provisional.
+- docs/decisions/ADR-002-M1-Architecture-and-Stack.md — PROPOSED, owner approval pending.
+Phase 10 chooses exact format/library and crypto/data contract, then M1 specification and review. No application source or dependency installation authorized.
