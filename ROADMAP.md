@@ -29,3 +29,6 @@ M1 local password vault and encrypted backup/restore; M2 Linux desktop and brows
 Phase 9 proposal: M1 foreground Rust CLI, bounded local encrypted snapshot and portable core; exact format and library selection P10, owner lock before scaffolding. Later daemon/UI/browser/server candidates remain provisional.
 
 Phase 10 drafted; initial review and qualification next, before M1 approval. Candidate age v1 passphrase profile is M1-only, not production format lock. M1A domain/session/generator, M1B codec, M1C persistence, M1D CLI/backup integration; review each. Do not begin implementation without approved baseline and milestone authorization.
+
+## M0 qualification gate
+Before initial lock and M1A, run the bounded experiment in docs/development/M0_Qualification_Spec.md. Partial environment evidence recorded; remaining qualification and explicit maintainer review are mandatory. M0 is not product implementation.
