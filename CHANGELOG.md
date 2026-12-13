@@ -20,3 +20,5 @@
 
 - Drafted Phase 9 architecture and technology evaluation; ADR-002 proposes Rust/Cargo, portable core, bounded snapshot and foreground CLI.
 - Reconciled duplicate Phase 7 draft identifiers; canonical P7/P8 rev 0.2 clarify uncertain commit semantics. No stack or crypto contract approved; no code added.
+
+- Drafted Phase 10 crypto/data contracts and ADR-003 (restricted age v1 candidate), M1 implementation spec and 12 acceptance gates. Exact dependency qualification, benchmarks and owner review remain pending. No product code or tests executed.
